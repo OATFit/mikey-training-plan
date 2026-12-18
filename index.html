@@ -245,7 +245,7 @@ const KIND={run:'RUN',tour:'TOUR',lift:'LIFT'};
 const t12=t=>{let[h,m]=t.split(':').map(Number);const a=h<12?'AM':'PM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+a};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 
-fetch('/data/season.json',{cache:'no-store'}).then(r=>r.json()).then(init).catch(()=>{$('#racesub').textContent='Could not load the season data.'});
+fetch('/api/data',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('/data/season.json',{cache:'no-store'}).then(r=>r.json())).then(init).catch(()=>{$('#racesub').textContent='Could not load the season data.'});
 
 function init(D){
   const now=new Date();
