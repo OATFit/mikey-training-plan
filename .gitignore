@@ -4,3 +4,5 @@ data/season.json
 node_modules
 .DS_Store
 scripts/build_data.py
+data/journal.json
+data/extra_activities.json

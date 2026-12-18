@@ -179,6 +179,22 @@ input[type=range]{width:100%;accent-color:var(--orange);height:32px;margin-top:1
 .gap{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .gap:last-of-type{border:0}
 .gap .n{font-family:var(--display);font-size:20px;color:var(--muted)}
+/* notes */
+.entry{background:var(--card);border:1px solid var(--line);padding:20px;margin-bottom:10px}
+.entry .eh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chips span{font-size:13px;padding:4px 8px;background:var(--card2);border:1px solid var(--line)}
+.rpe{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.rpe i{display:inline-block;width:120px;height:8px;background:var(--ridge);position:relative}
+.rpe i b{position:absolute;left:0;top:0;bottom:0;background:var(--grad)}
+.flagbad{font:700 10px var(--text);letter-spacing:.1em;background:var(--bad);color:#000;padding:2px 6px}
+.nrow{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.nrow b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:2px}
+.take{margin-top:12px;padding:12px 14px;background:var(--card2);border-left:3px solid var(--orange);font-size:15px}
+.take li{margin-left:18px}
+.thread{border-left:4px solid var(--warn)}
+.thread.closed{border-left-color:var(--good);opacity:.7}
+@media (max-width:560px){.nrow{grid-template-columns:1fr;gap:2px}}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .mim{display:none;font-size:12px;color:var(--muted);font-weight:400}
 @media (max-width:560px){ .mim{display:block} .hidem{display:none} td,th{padding:9px 5px;font-size:13px} }
@@ -219,7 +235,7 @@ const KIND={run:'RUN',tour:'TOUR',lift:'LIFT',other:'OTHER'}, KNAME={run:'Run',t
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
 let D, NOW=new Date(), TODAY=iso(NOW), done=store.get('oat-done'), FC={}, fcState='idle';
-const TABS=[['today','Today'],['week','This week'],['month','This month'],['health','Health'],['snow','Snow'],['season','Season'],['brink','The Brink']];
+const TABS=[['today','Today'],['week','This week'],['month','This month'],['health','Health'],['snow','Snow'],['season','Season'],['notes','Notes'],['brink','The Brink']];
 let view='today', healthRange=14, weekOff=0, monthCur=null, monthSel=null, phaseSel=null, goal=33;
 const charts=[];
 
@@ -243,13 +259,14 @@ function go(id,fromHash){ if(!TABS.some(t=>t[0]===id))id='today'; view=id; if(!f
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.id==='tab-'+id)));
   const t=$('#tab-'+id); if(t&&t.scrollIntoView)t.scrollIntoView({block:'nearest',inline:'center'});
   render(); scrollTo(0,0) }
-function render(){ hideTip(); const v=h('div','view'); ({today:vToday,week:vWeek,month:vMonth,health:vHealth,snow:vSnow,season:vSeason,brink:vBrink})[view](v); $('#main').replaceChildren(v);
+function render(){ hideTip(); const v=h('div','view'); ({today:vToday,week:vWeek,month:vMonth,health:vHealth,snow:vSnow,season:vSeason,notes:vNotes,brink:vBrink})[view](v); $('#main').replaceChildren(v);
   requestAnimationFrame(()=>document.querySelectorAll('.fill[data-w]').forEach(f=>f.style.width=f.dataset.w+'%')) }
 function rerender(){const y=scrollY;render();scrollTo(0,y);const a=$('.view');if(a)a.style.animation='none'}
 
 const last=()=>D.nights.at(-1);
 const actsOn=d=>D.activities.filter(a=>a.d===d), sessOn=d=>D.sessions.filter(x=>x.date===d);
 const sid=x=>x.date+x.time+x.kind;
+const isDone=x=>done[sid(x)]!=null?!!done[sid(x)]:actsOn(x.date).some(a=>a.k===x.kind);
 function weekStats(mon){const a=iso(mon),b=iso(addD(mon,6));const A=D.activities.filter(x=>x.d>=a&&x.d<=b);const min={tour:0,lift:0,run:0,other:0};A.forEach(x=>min[x.k]+=x.min);
   return {run:+A.filter(x=>x.k==='run').reduce((t,x)=>t+x.mi,0).toFixed(1),tours:A.filter(x=>x.k==='tour').length,vert:A.filter(x=>x.k==='tour').reduce((t,x)=>t+x.ft,0),lifts:A.filter(x=>x.k==='lift').length,min}}
 function stepStats(){const S=D.steps||[], full=S.filter(x=>x.d<TODAY).slice(-7), td=S.find(x=>x.d===TODAY);
@@ -292,15 +309,15 @@ function alerts(){
   if(tg){const left=+(tg.run_mi-ws.run).toFixed(1); out.push(left>0?{lvl:'info',t:left+' running miles left this week',d:ws.run+' of '+tg.run_mi+' done.'}:{lvl:'good',t:'Running target met',d:ws.run+' of '+tg.run_mi+' miles this week.'})}
   const b2=bestBet(); if(b2) out.push({lvl:'info',t:'Snow: '+b2.zone+', '+b2.label,d:(b2.snow>=0.5?b2.text+' expected.':'Snow in the forecast, no amount yet.')+(b2.gust?' Gusts to '+b2.gust+' mph.':'')});
   const sh=FC['Shasta, Bunny Flat']; if(sh&&sh.days.some(d=>d.windy)) out.push({lvl:'warn',t:'Wind at Bunny Flat',d:sh.days.filter(d=>d.windy).map(d=>d.name+' gusts '+d.gust).join(', ')+' mph. Pick another zone on those days.'});
-  const nf=D.sessions.find(x=>x.film&&x.date>=TODAY&&!done[sid(x)]), f=D.filming[0];
+  const nf=D.sessions.find(x=>x.film&&x.date>=TODAY&&!isDone(x)), f=D.filming[0];
   if(nf) out.push({lvl:'info',t:'Next filming day: '+fmt(pd(nf.date),{weekday:'long',month:'short',day:'numeric'}),d:f.program+', '+f.done+' filmed so far.'});
   return out;
 }
 
 function sessRow(x){
-  const n=h('div',{class:'sess'+(done[sid(x)]?' done':''),role:'button',tabindex:'0','aria-pressed':String(!!done[sid(x)])});
+  const n=h('div',{class:'sess'+(isDone(x)?' done':''),role:'button',tabindex:'0','aria-pressed':String(isDone(x))});
   n.append(h('span','tag k-'+x.kind,KIND[x.kind]),h('div',null,h('div','t',x.title,x.film?h('span','film','FILM'):null),h('div','s',t12(x.time)+' · '+(x.min>=90?(Math.round(x.min/30)/2)+' h':x.min+' min')+(x.note?' · '+x.note:''))),h('div','check','✓'));
-  const tog=()=>{done[sid(x)]=!done[sid(x)];store.set('oat-done',done);rerender()};
+  const tog=()=>{done[sid(x)]=!isDone(x);store.set('oat-done',done);rerender()};
   n.onclick=tog;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}};return n}
 function alertRow(a){const ic={good:'✓',warn:'!',bad:'▲',info:'i'}[a.lvl];return h('div','alert '+a.lvl,h('div',{class:'ic','aria-hidden':'true'},ic),h('div',null,h('b',null,a.t),h('span',null,a.d)))}
 function meter(label,val,of,unit){const p=of?Math.min(100,val/of*100):0;
@@ -375,6 +392,11 @@ function vToday(v){
   const tms=sessOn(iso(addD(NOW,1)));
   L.append(h('div',{class:'eyebrow',style:'margin:18px 0 4px'},'Tomorrow')); if(tms.length)tms.forEach(x=>L.append(sessRow(x))); else L.append(h('div','open','Open day.'));
   L.append(h('button',{class:'btn',style:'margin-top:14px',onclick:()=>go('week')},'See the week'));
+  const J=D.journal||{threads:[],entries:[]}, le=[...J.entries].sort((a,b)=>b.date.localeCompare(a.date))[0], op=J.threads.filter(t=>t.status!=='closed');
+  if(le){L.append(h('div',{style:'margin-top:22px;padding-top:16px;border-top:1px solid var(--line)'},h('div','eyebrow','Latest note · '+fmt(pd(le.date),{weekday:'short',month:'short',day:'numeric'})),
+    h('div',{style:'font-weight:600;font-size:17px;margin:6px 0 4px'},le.title+(le.rpe!=null?' · RPE '+le.rpe:'')),h('p',{class:'muted small'},le.summary),
+    op.length?h('p',{class:'small',style:'margin-top:8px'},h('b',null,'Open threads: '),op.map(t=>t.title).join(', ')):null,
+    h('button',{class:'btn',style:'margin-top:12px',onclick:()=>go('notes')},'All notes')))}
   v.append(h('div','grid g2 sec',L,h('div',null,h('h2',null,'Alerts'),h('div','alerts',alerts().map(alertRow)))));
   const mon=monday(NOW), ws=weekStats(mon), tg=D.week_targets[iso(mon)]||{};
   const wk=h('div','card',h('h2',null,'This week so far'),meter('Running',ws.run,tg.run_mi,'mi'),h('div',{style:'height:14px'}),
@@ -408,7 +430,7 @@ function vWeek(v){
     L.append(h('div','dayhead'+(k===TODAY?' now':''),h('div','l',h('span','display',fmt(d,{weekday:'long'}))),h('span','muted small',k===TODAY?'Today':fmt(d,{month:'short',day:'numeric'}))));
     const ss=sessOn(k); if(ss.length)ss.forEach(x=>L.append(sessRow(x))); else L.append(h('div','open',mon>lastW?'Not planned yet.':'Open day.'))}
   const ws=weekStats(mon), tg=D.week_targets[iso(mon)]||{}, inW=x=>x.date>=iso(mon)&&x.date<=iso(sun);
-  const pl=k=>D.sessions.filter(x=>x.kind===k&&inW(x)), dn=k=>pl(k).filter(x=>done[sid(x)]).length, gapd=()=>h('div',{style:'height:16px'});
+  const pl=k=>D.sessions.filter(x=>x.kind===k&&inW(x)), dn=k=>pl(k).filter(isDone).length, gapd=()=>h('div',{style:'height:16px'});
   const R=h('div',null,h('div','card',h('h2',null,'Targets'),meter('Running miles',ws.run,tg.run_mi,'mi'),gapd(),meter('Tours checked off',dn('tour'),pl('tour').length,''),gapd(),meter('Lifts checked off',dn('lift'),pl('lift').length,''),gapd(),meter('Runs checked off',dn('run'),pl('run').length,''),
      h('p',{class:'muted small',style:'margin-top:14px'},'Running miles come from Strava at the last refresh. The check marks are yours and save on this device.')),
    h('div',{class:'card',style:'margin-top:10px'},h('h2',null,'Moving things'),h('p','muted','Drag a session to a new day or time in the Training calendar in Google Calendar, then ask Claude to refresh this page. Or just tell Claude "move Saturday\'s tour to Sunday."')));
@@ -552,6 +574,26 @@ function vSeason(v){
   D.filming.forEach(x=>f.append(h('div',{class:'card',style:'margin-bottom:10px'},h('div','sech',h('div',{class:'display',style:'font-size:20px'},x.program),h('span','num',x.done+' of '+x.low+' to '+x.high+' filmed')),
     h('div','track',h('div',{class:'fill','data-w':String(x.done/x.high*100)})),h('p',{class:'muted small',style:'margin-top:10px'},x.note))));
   v.append(f);
+}
+
+/* NOTES */
+function entryCard(e){
+  const c=h('div','entry'), when=fmt(pd(e.date),{weekday:'long',month:'long',day:'numeric'});
+  c.append(h('div','eh',h('div',null,h('div','eyebrow',when+' · '+KNAME[e.kind]),h('div',{class:'display',style:'font-size:22px;margin-top:6px'},e.title)),
+    h('div',{style:'display:flex;gap:10px;align-items:center'},e.hr_valid===false?h('span','flagbad','HR DATA IGNORED'):null,e.rpe!=null?h('span','rpe','RPE '+e.rpe,h('i',null,h('b',{style:'width:'+e.rpe*10+'%'}))):null)));
+  c.append(h('div','chips',e.stats.map(x=>h('span',null,x))),h('p',null,e.summary));
+  e.notes.forEach(([k,v])=>c.append(h('div','nrow',h('b',null,k),h('div',null,v))));
+  if(e.takeaways&&e.takeaways.length)c.append(h('div','take',h('div',{class:'eyebrow',style:'margin-bottom:6px'},'For next time'),h('ul',null,e.takeaways.map(t=>h('li',null,t)))));
+  return c}
+function vNotes(v){
+  const J=D.journal||{threads:[],entries:[]};
+  v.append(h('div','vh',h('div','eyebrow','Training journal'),h('h1',null,'Notes'),h('p',null,'After a session, tell Claude how it went. It gets summarized here, and the open threads carry forward into future runs and decisions.')));
+  const open=J.threads.filter(t=>t.status!=='closed');
+  if(J.threads.length){v.append(h('h2',null,'Open threads ('+open.length+')'));
+    J.threads.forEach(t=>v.append(h('div',{class:'entry thread'+(t.status==='closed'?' closed':'')},h('div','eh',h('b',{style:'font-size:17px'},t.title),h('span','muted small',(t.status==='closed'?'Resolved':'Open since ')+fmt(pd(t.since),{month:'short',day:'numeric'}))),h('p',{class:'muted',style:'margin-top:6px;font-size:15px'},t.note))))}
+  v.append(h('h2',{style:'margin-top:30px'},'Session notes'));
+  if(!J.entries.length)v.append(h('p','muted','No notes yet.'));
+  [...J.entries].sort((a,b)=>b.date.localeCompare(a.date)).forEach(e=>v.append(entryCard(e)));
 }
 
 /* BRINK */

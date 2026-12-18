@@ -920,5 +920,39 @@
    "n": 10800
   }
  ],
- "step_goal": 10000
+ "step_goal": 10000,
+ "journal": {
+  "threads": [
+   {
+    "id": "x",
+    "title": "Sample thread",
+    "status": "open",
+    "since": "2026-12-18",
+    "note": "Example."
+   }
+  ],
+  "entries": [
+   {
+    "date": "2026-12-18",
+    "activity": "Sample run",
+    "kind": "run",
+    "title": "Sample run",
+    "stats": [
+     "4 mi"
+    ],
+    "rpe": 5,
+    "hr_valid": true,
+    "summary": "Example entry.",
+    "notes": [
+     [
+      "Effort",
+      "RPE 5."
+     ]
+    ],
+    "takeaways": [
+     "Example"
+    ]
+   }
+  ]
+ }
 }
