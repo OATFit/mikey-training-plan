@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Sign in · OAT Season</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{height:100%;background:#000;color:#FAF9F5;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:16px}
+body{display:grid;place-items:center;padding:24px}
+form{width:100%;max-width:380px;display:grid;gap:16px}
+.mark{font-family:'Archive','Archivo Black',sans-serif;font-size:20px;letter-spacing:.06em}
+.mark span{color:#ED5600}
+h1{font-family:'Archive','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:40px;line-height:1;margin-top:8px}
+p{color:rgba(250,249,245,.62)}
+label{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,249,245,.62);font-weight:600}
+input{width:100%;background:#0D0D0B;border:1px solid rgba(250,249,245,.25);color:#FAF9F5;font:inherit;font-size:18px;padding:14px;margin-top:8px}
+input:focus{outline:2px solid #FAF9F5;outline-offset:0}
+button{background:#ED5600;border:0;color:#FAF9F5;font:600 17px 'Schibsted Grotesk',sans-serif;padding:16px;cursor:pointer;min-height:52px}
+.err{color:#ED5600;display:none}
+</style>
+</head>
+<body>
+<form method="post" action="/auth">
+  <div class="mark">OAT<span>.</span></div>
+  <h1>Your season</h1>
+  <p>This page holds your training and recovery data, so it stays behind a password.</p>
+  <div><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required autofocus></div>
+  <p class="err" id="e">That password did not match. Try again.</p>
+  <button type="submit">Open dashboard</button>
+</form>
+<script>if(location.search.includes('e=1'))document.getElementById('e').style.display='block'</script>
+</body>
+</html>

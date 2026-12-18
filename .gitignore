@@ -1,0 +1,6 @@
+# Personal training and health data stays out of the public repo. It is deployed straight to Vercel.
+data/season.json
+.vercel
+node_modules
+.DS_Store
+scripts/build_data.py

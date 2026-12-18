@@ -1,0 +1,495 @@
+{
+ "refreshed": "2027-01-01T06:00:00-08:00",
+ "athlete": "Sample Athlete",
+ "race": {
+  "name": "The Brink 100",
+  "start": "2027-07-09T16:20:00-07:00",
+  "miles": 100.2,
+  "gain_ft": 23000,
+  "where": "Lithia Park, Ashland to Mt. Ashland Lodge",
+  "limit_h": 38.667
+ },
+ "season_start": "2026-12-14",
+ "season_end": "2027-08-01",
+ "phases": [
+  {
+   "name": "Base 1",
+   "start": "2026-12-18",
+   "end": "2027-01-31",
+   "focus": "Ski touring leads. Running climbs from 10 to 20 miles a week. Finish filming Summit Strength.",
+   "run": "10 to 20 mi"
+  },
+  {
+   "name": "Base 2",
+   "start": "2027-02-01",
+   "end": "2027-02-28",
+   "focus": "First long runs, up to 10-13 miles. Heavy slow resistance block.",
+   "run": "20 to 30 mi"
+  },
+  {
+   "name": "Build 1",
+   "start": "2027-03-01",
+   "end": "2027-03-19",
+   "focus": "Orizaba prep. The app drops this month, so training stays simple.",
+   "run": "25 to 30 mi"
+  },
+  {
+   "name": "Orizaba",
+   "start": "2027-03-20",
+   "end": "2027-03-28",
+   "focus": "Altitude block. Dates are tentative.",
+   "trip": true
+  },
+  {
+   "name": "Build 2",
+   "start": "2027-03-29",
+   "end": "2027-05-02",
+   "focus": "One recovery week, then back-to-back long days and the first night run. Ridge Runner filming.",
+   "run": "35 to 45 mi"
+  },
+  {
+   "name": "Peak",
+   "start": "2027-05-03",
+   "end": "2027-05-25",
+   "focus": "The block that matters most. Tune-up race, course recon, fueling practice on every long day.",
+   "run": "45 to 55 mi"
+  },
+  {
+   "name": "Ecuador",
+   "start": "2027-05-26",
+   "end": "2027-06-07",
+   "focus": "Cotopaxi and Chimborazo. The vertical block. Dates are tentative.",
+   "trip": true
+  },
+  {
+   "name": "Sharpen + taper",
+   "start": "2027-06-08",
+   "end": "2027-07-08",
+   "focus": "Recover from Ecuador, one last big weekend, then taper. Health checkpoint in week one.",
+   "run": "tapering"
+  },
+  {
+   "name": "The Brink",
+   "start": "2027-07-09",
+   "end": "2027-07-11",
+   "focus": "4:20 PM Friday, downtown Ashland.",
+   "race": true
+  },
+  {
+   "name": "Recovery",
+   "start": "2027-07-12",
+   "end": "2027-08-01",
+   "focus": "No structure. Walk, eat, sleep."
+  }
+ ],
+ "week_targets": {
+  "2026-12-14": {
+   "run_mi": 10
+  },
+  "2026-12-21": {
+   "run_mi": 12
+  },
+  "2026-12-28": {
+   "run_mi": 14
+  }
+ },
+ "sessions": [
+  {
+   "date": "2026-12-18",
+   "time": "10:00",
+   "kind": "run",
+   "title": "Easy 3-4 mi",
+   "note": "Conversational pace. Skip it if you still feel beat up.",
+   "min": 45,
+   "film": false
+  },
+  {
+   "date": "2026-12-19",
+   "time": "07:00",
+   "kind": "tour",
+   "title": "Long day, 3,000+ ft",
+   "note": "Key session. Easy on the up. 60+ g carbs an hour.",
+   "min": 180,
+   "film": false
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:00",
+   "kind": "lift",
+   "title": "Legs + core",
+   "note": "Step-downs for the Brink descents. Sauna after.",
+   "min": 60,
+   "film": false
+  },
+  {
+   "date": "2026-12-21",
+   "time": "07:00",
+   "kind": "run",
+   "title": "Easy 4 mi",
+   "note": "",
+   "min": 45,
+   "film": false
+  },
+  {
+   "date": "2026-12-21",
+   "time": "14:30",
+   "kind": "lift",
+   "title": "Upper Pump",
+   "note": "Once a week, with the timer.",
+   "min": 45,
+   "film": false
+  },
+  {
+   "date": "2026-12-22",
+   "time": "07:00",
+   "kind": "tour",
+   "title": "Vertical day, 2,000-2,500 ft",
+   "note": "Dawn patrol. Steady effort you could hold for hours.",
+   "min": 120,
+   "film": false
+  },
+  {
+   "date": "2026-12-23",
+   "time": "14:00",
+   "kind": "lift",
+   "title": "Summit Strength",
+   "note": "Workout 7. Filming day doubles as a strength day.",
+   "min": 60,
+   "film": true
+  },
+  {
+   "date": "2026-12-24",
+   "time": "10:00",
+   "kind": "run",
+   "title": "Hilly 5 mi",
+   "note": "Your usual loop. Hike the steep bits, quick feet on the way down.",
+   "min": 60,
+   "film": false
+  },
+  {
+   "date": "2026-12-26",
+   "time": "07:00",
+   "kind": "tour",
+   "title": "Long day, 3,500+ ft",
+   "note": "Key session. 60+ g carbs an hour.",
+   "min": 210,
+   "film": false
+  },
+  {
+   "date": "2026-12-27",
+   "time": "07:00",
+   "kind": "run",
+   "title": "Easy 3 mi",
+   "note": "Shakeout on tired legs.",
+   "min": 35,
+   "film": false
+  },
+  {
+   "date": "2026-12-27",
+   "time": "14:00",
+   "kind": "lift",
+   "title": "Legs + core",
+   "note": "Eccentric quad work plus calves.",
+   "min": 60,
+   "film": false
+  },
+  {
+   "date": "2026-12-28",
+   "time": "07:00",
+   "kind": "run",
+   "title": "Easy 4 mi",
+   "note": "",
+   "min": 45,
+   "film": false
+  },
+  {
+   "date": "2026-12-28",
+   "time": "14:30",
+   "kind": "lift",
+   "title": "Upper Pump",
+   "note": "With the timer.",
+   "min": 45,
+   "film": false
+  },
+  {
+   "date": "2026-12-29",
+   "time": "14:30",
+   "kind": "lift",
+   "title": "Summit Strength",
+   "note": "Workout 8.",
+   "min": 60,
+   "film": true
+  },
+  {
+   "date": "2026-12-30",
+   "time": "07:00",
+   "kind": "tour",
+   "title": "Vertical day, 2,500 ft",
+   "note": "Dawn patrol.",
+   "min": 120,
+   "film": false
+  },
+  {
+   "date": "2026-12-31",
+   "time": "10:00",
+   "kind": "run",
+   "title": "Hilly 6 mi",
+   "note": "Your 5-mile loop plus a mile.",
+   "min": 70,
+   "film": false
+  },
+  {
+   "date": "2027-01-01",
+   "time": "14:00",
+   "kind": "lift",
+   "title": "Legs + core",
+   "note": "Eccentric quad work plus calves.",
+   "min": 60,
+   "film": false
+  },
+  {
+   "date": "2027-01-02",
+   "time": "07:00",
+   "kind": "tour",
+   "title": "Long day, 4,000 ft",
+   "note": "Key session. 60+ g carbs an hour.",
+   "min": 210,
+   "film": false
+  },
+  {
+   "date": "2027-01-03",
+   "time": "07:00",
+   "kind": "run",
+   "title": "Easy 4 mi",
+   "note": "Shakeout on tired legs.",
+   "min": 45,
+   "film": false
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-12-07",
+   "run_mi": 10,
+   "tour_ft": 3000,
+   "tours": 2,
+   "lifts": 3,
+   "hours": 7.0
+  },
+  {
+   "week": "2026-12-14",
+   "run_mi": 10,
+   "tour_ft": 3000,
+   "tours": 2,
+   "lifts": 3,
+   "hours": 7.0
+  }
+ ],
+ "recent": [
+  {
+   "date": "2026-12-16",
+   "type": "TrailRun",
+   "name": "Sample run",
+   "min": 45,
+   "dist": "4.00 mi",
+   "gain": "600 ft"
+  }
+ ],
+ "year": {},
+ "nights": [
+  {
+   "night": "2026-12-11",
+   "asleep_min": 450,
+   "deep_min": 90,
+   "hrv": 60,
+   "rhr": 50,
+   "score": 80,
+   "bed": "21:30"
+  },
+  {
+   "night": "2026-12-12",
+   "asleep_min": 455,
+   "deep_min": 90,
+   "hrv": 61,
+   "rhr": 50,
+   "score": 80,
+   "bed": "21:30"
+  },
+  {
+   "night": "2026-12-13",
+   "asleep_min": 460,
+   "deep_min": 90,
+   "hrv": 62,
+   "rhr": 50,
+   "score": 80,
+   "bed": "21:30"
+  },
+  {
+   "night": "2026-12-14",
+   "asleep_min": 465,
+   "deep_min": 90,
+   "hrv": 63,
+   "rhr": 50,
+   "score": 80,
+   "bed": "21:30"
+  },
+  {
+   "night": "2026-12-15",
+   "asleep_min": 470,
+   "deep_min": 90,
+   "hrv": 64,
+   "rhr": 50,
+   "score": 80,
+   "bed": "21:30"
+  },
+  {
+   "night": "2026-12-16",
+   "asleep_min": 475,
+   "deep_min": 90,
+   "hrv": 65,
+   "rhr": 50,
+   "score": 80,
+   "bed": "21:30"
+  },
+  {
+   "night": "2026-12-17",
+   "asleep_min": 480,
+   "deep_min": 90,
+   "hrv": 66,
+   "rhr": 50,
+   "score": 80,
+   "bed": "21:30"
+  }
+ ],
+ "filming": [
+  {
+   "program": "Summit Strength 2.0",
+   "done": 6,
+   "low": 12,
+   "high": 16,
+   "note": "6 filmed. 6 to 10 to go, including the heavy slow resistance block. Target: wrapped by end of February."
+  },
+  {
+   "program": "Ridge Runner",
+   "done": 0,
+   "low": 10,
+   "high": 12,
+   "note": "Film March through May, built from the Brink prep itself."
+  }
+ ],
+ "course": [
+  [
+   "Start, downtown Ashland",
+   0,
+   null,
+   false
+  ],
+  [
+   "Ricketty",
+   5.2,
+   null,
+   false
+  ],
+  [
+   "Potlicker",
+   11,
+   null,
+   false
+  ],
+  [
+   "Wagner",
+   19.6,
+   null,
+   true
+  ],
+  [
+   "Caldera (water only)",
+   25.5,
+   null,
+   false
+  ],
+  [
+   "Bald Mtn Rd",
+   29.5,
+   10.667,
+   true
+  ],
+  [
+   "JackAsh",
+   36.75,
+   null,
+   false
+  ],
+  [
+   "Sterling Mine",
+   42.8,
+   15.667,
+   true
+  ],
+  [
+   "Armstrong Gulch Rd",
+   50.3,
+   null,
+   false
+  ],
+  [
+   "Wolf Gap",
+   58.4,
+   null,
+   false
+  ],
+  [
+   "Bear Gulch",
+   67.1,
+   24.167,
+   true
+  ],
+  [
+   "Glade Creek",
+   71.5,
+   null,
+   false
+  ],
+  [
+   "Wrangle",
+   77.9,
+   28.917,
+   true
+  ],
+  [
+   "Jackson Gap 1",
+   82.2,
+   null,
+   false
+  ],
+  [
+   "Jackson Gap 2",
+   84.7,
+   null,
+   false
+  ],
+  [
+   "Siskiyou Gap",
+   91,
+   33.667,
+   true
+  ],
+  [
+   "Wilamette",
+   95.1,
+   null,
+   false
+  ],
+  [
+   "Grouse (water only)",
+   97,
+   null,
+   false
+  ],
+  [
+   "Finish, Mt. Ashland Lodge",
+   100.2,
+   38.667,
+   true
+  ]
+ ]
+}
