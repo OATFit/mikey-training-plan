@@ -1,10 +1,10 @@
-# OAT Season
+# OAT Training Dashboard
 
-A one-page season dashboard for an OAT athlete: race countdown, season phases, this week's key sessions, recovery, training load, filming tracker and a cutoff planner for the Brink 100.
+A personal training dashboard for an OAT athlete, with tabs for today, the week, the month, health, snow, the season and the goal race.
 
-- `index.html` is the whole page. It reads `data/season.json`.
-- Personal training and health data is **not** in this repo. It lives in the `SEASON_DATA` environment variable on Vercel and is served by `api/data.js`. `data/season.sample.json` shows the shape.
-- `middleware.js` puts the site behind a password. Set `DASH_PASSWORD` in the Vercel project.
-- The script that builds `season.json` holds personal inputs, so it stays local too.
-
-Code deploys from this repo. Health data never passes through GitHub.
+- `index.html` is the whole app. It reads `/api/data`.
+- `api/_season.js` holds the athlete's data, encrypted with AES-256-GCM. `api/data.js` decrypts it with the `DATA_KEY` environment variable set on Vercel. Without that key the file is unreadable.
+- `middleware.js` puts the site behind a password (`DASH_PASSWORD` on Vercel).
+- `data/season.sample.json` shows the data shape. Real data files and the build script stay local.
+- `scripts/encrypt.mjs` turns a local `data/season.json` into `api/_season.js`.
+- The Snow tab pulls live forecasts from the National Weather Service in the browser.

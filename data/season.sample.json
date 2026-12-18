@@ -1,13 +1,34 @@
 {
- "refreshed": "2027-01-01T06:00:00-08:00",
- "athlete": "Sample Athlete",
+ "refreshed": "2026-12-18T07:00:00-08:00",
+ "athlete": "Sample",
+ "readiness": {
+  "score": 70,
+  "verdict": "steady",
+  "date": "2026-12-18"
+ },
+ "baseline": {
+  "hrv": 62,
+  "hrv_sd": 11,
+  "rhr": 50,
+  "rhr_sd": 2.5,
+  "nights": 28,
+  "need_min": 480
+ },
+ "load": {
+  "fitness": 40,
+  "fatigue": 38,
+  "days": 30
+ },
  "race": {
   "name": "The Brink 100",
   "start": "2027-07-09T16:20:00-07:00",
   "miles": 100.2,
   "gain_ft": 23000,
   "where": "Lithia Park, Ashland to Mt. Ashland Lodge",
-  "limit_h": 38.667
+  "limit_h": 38.667,
+  "register": "https://ultrasignup.com/register.aspx?did=141546",
+  "price_deadline": "2027-03-30",
+  "registered": false
  },
  "season_start": "2026-12-14",
  "season_end": "2027-08-01",
@@ -100,8 +121,7 @@
    "kind": "run",
    "title": "Easy 3-4 mi",
    "note": "Conversational pace. Skip it if you still feel beat up.",
-   "min": 45,
-   "film": false
+   "min": 45
   },
   {
    "date": "2026-12-19",
@@ -109,8 +129,7 @@
    "kind": "tour",
    "title": "Long day, 3,000+ ft",
    "note": "Key session. Easy on the up. 60+ g carbs an hour.",
-   "min": 180,
-   "film": false
+   "min": 180
   },
   {
    "date": "2026-12-20",
@@ -118,8 +137,7 @@
    "kind": "lift",
    "title": "Legs + core",
    "note": "Step-downs for the Brink descents. Sauna after.",
-   "min": 60,
-   "film": false
+   "min": 60
   },
   {
    "date": "2026-12-21",
@@ -127,8 +145,7 @@
    "kind": "run",
    "title": "Easy 4 mi",
    "note": "",
-   "min": 45,
-   "film": false
+   "min": 45
   },
   {
    "date": "2026-12-21",
@@ -136,8 +153,7 @@
    "kind": "lift",
    "title": "Upper Pump",
    "note": "Once a week, with the timer.",
-   "min": 45,
-   "film": false
+   "min": 45
   },
   {
    "date": "2026-12-22",
@@ -145,8 +161,7 @@
    "kind": "tour",
    "title": "Vertical day, 2,000-2,500 ft",
    "note": "Dawn patrol. Steady effort you could hold for hours.",
-   "min": 120,
-   "film": false
+   "min": 120
   },
   {
    "date": "2026-12-23",
@@ -163,8 +178,7 @@
    "kind": "run",
    "title": "Hilly 5 mi",
    "note": "Your usual loop. Hike the steep bits, quick feet on the way down.",
-   "min": 60,
-   "film": false
+   "min": 60
   },
   {
    "date": "2026-12-26",
@@ -172,8 +186,7 @@
    "kind": "tour",
    "title": "Long day, 3,500+ ft",
    "note": "Key session. 60+ g carbs an hour.",
-   "min": 210,
-   "film": false
+   "min": 210
   },
   {
    "date": "2026-12-27",
@@ -181,8 +194,7 @@
    "kind": "run",
    "title": "Easy 3 mi",
    "note": "Shakeout on tired legs.",
-   "min": 35,
-   "film": false
+   "min": 35
   },
   {
    "date": "2026-12-27",
@@ -190,8 +202,7 @@
    "kind": "lift",
    "title": "Legs + core",
    "note": "Eccentric quad work plus calves.",
-   "min": 60,
-   "film": false
+   "min": 60
   },
   {
    "date": "2026-12-28",
@@ -199,8 +210,7 @@
    "kind": "run",
    "title": "Easy 4 mi",
    "note": "",
-   "min": 45,
-   "film": false
+   "min": 45
   },
   {
    "date": "2026-12-28",
@@ -208,8 +218,7 @@
    "kind": "lift",
    "title": "Upper Pump",
    "note": "With the timer.",
-   "min": 45,
-   "film": false
+   "min": 45
   },
   {
    "date": "2026-12-29",
@@ -226,8 +235,7 @@
    "kind": "tour",
    "title": "Vertical day, 2,500 ft",
    "note": "Dawn patrol.",
-   "min": 120,
-   "film": false
+   "min": 120
   },
   {
    "date": "2026-12-31",
@@ -235,8 +243,7 @@
    "kind": "run",
    "title": "Hilly 6 mi",
    "note": "Your 5-mile loop plus a mile.",
-   "min": 70,
-   "film": false
+   "min": 70
   },
   {
    "date": "2027-01-01",
@@ -244,8 +251,7 @@
    "kind": "lift",
    "title": "Legs + core",
    "note": "Eccentric quad work plus calves.",
-   "min": 60,
-   "film": false
+   "min": 60
   },
   {
    "date": "2027-01-02",
@@ -253,8 +259,7 @@
    "kind": "tour",
    "title": "Long day, 4,000 ft",
    "note": "Key session. 60+ g carbs an hour.",
-   "min": 210,
-   "film": false
+   "min": 210
   },
   {
    "date": "2027-01-03",
@@ -262,102 +267,469 @@
    "kind": "run",
    "title": "Easy 4 mi",
    "note": "Shakeout on tired legs.",
+   "min": 45
+  }
+ ],
+ "activities": [
+  {
+   "d": "2026-12-16",
+   "t": "07:00",
+   "k": "run",
+   "sport": "TrailRun",
+   "n": "Sample run",
    "min": 45,
-   "film": false
+   "mi": 4.0,
+   "ft": 600
   }
  ],
- "weeks": [
-  {
-   "week": "2026-12-07",
-   "run_mi": 10,
-   "tour_ft": 3000,
-   "tours": 2,
-   "lifts": 3,
-   "hours": 7.0
-  },
-  {
-   "week": "2026-12-14",
-   "run_mi": 10,
-   "tour_ft": 3000,
-   "tours": 2,
-   "lifts": 3,
-   "hours": 7.0
-  }
- ],
- "recent": [
-  {
-   "date": "2026-12-16",
-   "type": "TrailRun",
-   "name": "Sample run",
-   "min": 45,
-   "dist": "4.00 mi",
-   "gain": "600 ft"
-  }
- ],
- "year": {},
  "nights": [
   {
-   "night": "2026-12-11",
-   "asleep_min": 450,
-   "deep_min": 90,
+   "night": "2026-11-20",
+   "wake": "2026-11-21",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
    "hrv": 60,
    "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-21",
+   "wake": "2026-11-22",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 98,
    "score": 80,
-   "bed": "21:30"
+   "hrv": 61,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-22",
+   "wake": "2026-11-23",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 62,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-23",
+   "wake": "2026-11-24",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 63,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-24",
+   "wake": "2026-11-25",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
+   "score": 80,
+   "hrv": 64,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-25",
+   "wake": "2026-11-26",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
+   "score": 80,
+   "hrv": 60,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-26",
+   "wake": "2026-11-27",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 61,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-27",
+   "wake": "2026-11-28",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 62,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-28",
+   "wake": "2026-11-29",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
+   "score": 80,
+   "hrv": 63,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-29",
+   "wake": "2026-11-30",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
+   "score": 80,
+   "hrv": 64,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-11-30",
+   "wake": "2026-12-01",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 60,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-01",
+   "wake": "2026-12-02",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 61,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-02",
+   "wake": "2026-12-03",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
+   "score": 80,
+   "hrv": 62,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-03",
+   "wake": "2026-12-04",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 63,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-04",
+   "wake": "2026-12-05",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
+   "score": 80,
+   "hrv": 64,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-05",
+   "wake": "2026-12-06",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 60,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-06",
+   "wake": "2026-12-07",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 61,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-07",
+   "wake": "2026-12-08",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
+   "score": 80,
+   "hrv": 62,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-08",
+   "wake": "2026-12-09",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 63,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-09",
+   "wake": "2026-12-10",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
+   "score": 80,
+   "hrv": 64,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-10",
+   "wake": "2026-12-11",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 94,
+   "score": 80,
+   "hrv": 60,
+   "rhr": 50,
+   "debt": 20
+  },
+  {
+   "night": "2026-12-11",
+   "wake": "2026-12-12",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 96,
+   "score": 80,
+   "hrv": 61,
+   "rhr": 50,
+   "debt": 20
   },
   {
    "night": "2026-12-12",
-   "asleep_min": 455,
-   "deep_min": 90,
-   "hrv": 61,
-   "rhr": 50,
+   "wake": "2026-12-13",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
    "score": 80,
-   "bed": "21:30"
+   "hrv": 62,
+   "rhr": 50,
+   "debt": 20
   },
   {
    "night": "2026-12-13",
-   "asleep_min": 460,
-   "deep_min": 90,
-   "hrv": 62,
-   "rhr": 50,
+   "wake": "2026-12-14",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 97,
    "score": 80,
-   "bed": "21:30"
+   "hrv": 63,
+   "rhr": 50,
+   "debt": 20
   },
   {
    "night": "2026-12-14",
-   "asleep_min": 465,
-   "deep_min": 90,
-   "hrv": 63,
-   "rhr": 50,
+   "wake": "2026-12-15",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
    "score": 80,
-   "bed": "21:30"
+   "hrv": 64,
+   "rhr": 50,
+   "debt": 20
   },
   {
    "night": "2026-12-15",
-   "asleep_min": 470,
-   "deep_min": 90,
-   "hrv": 64,
-   "rhr": 50,
+   "wake": "2026-12-16",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
    "score": 80,
-   "bed": "21:30"
+   "hrv": 60,
+   "rhr": 50,
+   "debt": 20
   },
   {
    "night": "2026-12-16",
-   "asleep_min": 475,
-   "deep_min": 90,
-   "hrv": 65,
-   "rhr": 50,
+   "wake": "2026-12-17",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 100,
    "score": 80,
-   "bed": "21:30"
+   "hrv": 61,
+   "rhr": 50,
+   "debt": 20
   },
   {
    "night": "2026-12-17",
-   "asleep_min": 480,
-   "deep_min": 90,
-   "hrv": 66,
-   "rhr": 50,
+   "wake": "2026-12-18",
+   "bed": "21:30",
+   "up": "05:30",
+   "asleep": 450,
+   "deep": 90,
+   "light": 270,
+   "rem": 90,
+   "awake": 5,
+   "eff": 99,
    "score": 80,
-   "bed": "21:30"
+   "hrv": 62,
+   "rhr": 50,
+   "debt": 20
   }
  ],
  "filming": [
@@ -373,8 +745,26 @@
    "done": 0,
    "low": 10,
    "high": 12,
-   "note": "Film March through May, built from the Brink prep itself."
+   "note": "Film March through May, built from your own spring build."
   }
+ ],
+ "gaps": [
+  [
+   "Running volume",
+   "10 miles a week now. 45 to 55 by May, with back-to-back long days."
+  ],
+  [
+   "Quads for the descents",
+   "Step-downs and downhill running every week."
+  ],
+  [
+   "Fueling for 30+ hours",
+   "Practice 60+ g of carbs an hour on every long day from March."
+  ],
+  [
+   "Night and heat",
+   "Two night runs on the course this spring. Sauna for heat prep."
+  ]
  ],
  "course": [
   [
