@@ -145,7 +145,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .zone .zh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .zone .display{font-size:20px}.zone .use{font-size:14px;color:var(--muted);margin:4px 0 12px}
 .zone a{font-size:13px;color:var(--muted)}
-.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.fc{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+@media (max-width:980px){.fc{grid-template-columns:repeat(3,1fr)}}
 .fc>div{background:var(--card2);padding:12px;min-width:0;border-top:3px solid transparent}
 .fc>div.pow{border-top-color:var(--tour)}.fc>div.blow{border-top-color:var(--warn)}
 .fc .dn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -268,7 +269,7 @@ function alerts(){
   if(bl-bb>=20) out.push({lvl:'warn',t:'Bedtime is sliding later',d:'Last three nights averaged '+clock(bl)+', against '+clock(bb)+' before that.'});
   const mon=monday(NOW), tg=D.week_targets[iso(mon)], ws=weekStats(mon);
   if(tg){const left=+(tg.run_mi-ws.run).toFixed(1); out.push(left>0?{lvl:'info',t:left+' running miles left this week',d:ws.run+' of '+tg.run_mi+' done.'}:{lvl:'good',t:'Running target met',d:ws.run+' of '+tg.run_mi+' miles this week.'})}
-  const b2=bestBet(); if(b2&&b2.snow>=3) out.push({lvl:'info',t:'Snow: '+b2.zone+', '+b2.label,d:b2.text+' expected.'+(b2.gust?' Gusts to '+b2.gust+' mph.':'')});
+  const b2=bestBet(); if(b2) out.push({lvl:'info',t:'Snow: '+b2.zone+', '+b2.label,d:(b2.snow>=0.5?b2.text+' expected.':'Snow in the forecast, no amount yet.')+(b2.gust?' Gusts to '+b2.gust+' mph.':'')});
   const sh=FC['Shasta, Bunny Flat']; if(sh&&sh.days.some(d=>d.windy)) out.push({lvl:'warn',t:'Wind at Bunny Flat',d:sh.days.filter(d=>d.windy).map(d=>d.name+' gusts '+d.gust).join(', ')+' mph. Pick another zone on those days.'});
   const nf=D.sessions.find(x=>x.film&&x.date>=TODAY&&!done[sid(x)]), f=D.filming[0];
   if(nf) out.push({lvl:'info',t:'Next filming day: '+fmt(pd(nf.date),{weekday:'long',month:'short',day:'numeric'}),d:f.program+', '+f.done+' filmed so far.'});
@@ -359,8 +360,8 @@ function vToday(v){
     h('div','meta',h('span',null,h('b',null,String(ws.tours)),' tours'),h('span',null,h('b',null,ws.vert.toLocaleString()),' ft of touring'),h('span',null,h('b',null,String(ws.lifts)),' lifts')));
   const bb=bestBet(), sn=h('div','card',h('h2',null,'Best snow bet'));
   if(fcState==='loading')sn.append(h('p','muted','Loading the forecast.'));
-  else if(!bb)sn.append(h('p','muted',fcState==='failed'?'Forecast unavailable right now.':'No new snow in the next three days. Mt. Ashland laps are the default.'));
-  else sn.append(h('div','big',bb.zone),h('p',{style:'margin-top:8px'},bb.label+': '+bb.text+' of new snow.'+(bb.gust?' Gusts to '+bb.gust+' mph.':'')));
+  else if(!bb)sn.append(h('p','muted',fcState==='failed'?'Forecast unavailable right now.':'No snow in the forecast for the next four days. Mt. Ashland laps are the default.'));
+  else sn.append(h('div','big',bb.zone),h('p',{style:'margin-top:8px'},bb.label+': '+bb.text+(bb.snow>=0.5?' of new snow.':'.')+(bb.gust?' Gusts to '+bb.gust+' mph.':'')));
   sn.append(h('button',{class:'btn',style:'margin-top:14px',onclick:()=>go('snow')},'All four zones'));
   const ld=h('div','card',h('h2',null,'Training load'),h('div','meta',h('span',null,h('span','big',String(D.load.fitness)),h('span','sub','Fitness')),h('span',null,h('span','big',String(D.load.fatigue)),h('span','sub','Fatigue'))),
     h('p',{class:'muted small',style:'margin-top:12px'},'Fitness is your six-week average load. Fatigue is the last week. Built from only '+D.load.days+' days so far, so treat it as a rough read.'));
@@ -475,26 +476,32 @@ function snowOf(t){const m=/snow accumulation of ([^.]*?)(?: possible)?\./i.exec
   return m[1].replace(/inches|inch/g,'in').replace('less than','under').replace(/\b(one|an|a)\b(?! half)/g,'1').replace(/\ba half\b|\bhalf an?\b/g,'0.5').trim()}
 const snowMax=str=>Math.max(0,...((str||'').match(/\d+(\.\d+)?/g)||[]).map(Number));
 function loadForecasts(){ fcState='loading'; let left=ZONES.length, ok=0;
-  ZONES.forEach(z=>fetch('https://api.weather.gov/points/'+z.lat+','+z.lon,{headers:{Accept:'application/geo+json'}}).then(r=>r.json()).then(j=>fetch(j.properties.forecast)).then(r=>r.json())
-    .then(j=>{FC[z.name]={days:parseFc(j.properties.periods,z)};ok++}).catch(()=>{FC[z.name]={failed:true,days:[]}})
+  ZONES.forEach(z=>fetch('https://api.weather.gov/points/'+z.lat+','+z.lon,{headers:{Accept:'application/geo+json'}}).then(r=>r.json()).then(j=>Promise.all([fetch(j.properties.forecast).then(r=>r.json()),fetch(j.properties.forecastGridData).then(r=>r.json()).catch(()=>null)]))
+    .then(([j,g])=>{const days=parseFc(j.properties.periods,z);applyGrid(days,g);FC[z.name]={days};ok++}).catch(()=>{FC[z.name]={failed:true,days:[]}})
     .finally(()=>{if(--left===0){fcState=ok?'ok':'failed';if(view==='today'||view==='snow')rerender()}}));}
 function parseFc(P,z){const days=[];
-  for(let i=0;i<P.length&&days.length<4;i++){const p=P[i]; if(!p.isDaytime&&i===0){days.push(mkDay(p,null,z,true));continue} if(p.isDaytime)days.push(mkDay(p,P[i+1]&&!P[i+1].isDaytime?P[i+1]:null,z,false))}
+  for(let i=0;i<P.length&&days.length<6;i++){const p=P[i]; if(!p.isDaytime&&i===0){days.push(mkDay(p,null,z,true));continue} if(p.isDaytime)days.push(mkDay(p,P[i+1]&&!P[i+1].isDaytime?P[i+1]:null,z,false))}
   return days}
 function mkDay(p,night,z,nightOnly){const txt=(p.detailedForecast||'')+' '+(night?night.detailedForecast||'':'');
   const gust=Math.max(0,...[...txt.matchAll(/gusts as high as (\d+)/gi)].map(m=>+m[1]));
   const sn=[snowOf(p.detailedForecast),night?snowOf(night.detailedForecast):null].filter(Boolean);
-  return {name:p.name.replace(' Night','').replace('This Afternoon','Today'),short:p.shortForecast,hi:p.temperature,lo:night?night.temperature:null,nightOnly,wind:p.windSpeed.replace(' mph','')+' mph '+(p.windDirection||''),gust,windy:gust>=z.gust,snowTxt:sn.join(' + '),snow:sn.reduce((t,x)=>t+snowMax(x),0)}}
-function bestBet(){let best=null; ZONES.filter(z=>z.ski).forEach(z=>{const f=FC[z.name]; if(!f)return; f.days.slice(0,3).forEach(d=>{if(d.snow>0&&!d.windy&&(!best||d.snow>best.snow))best={zone:z.name,label:d.name,text:d.snowTxt,snow:d.snow,gust:d.gust}})}); return best}
+  const likely=/snow|blizzard|flurr/i.test((p.shortForecast||'')+' '+(night?night.shortForecast||'':''));
+  return {date:(p.startTime||'').slice(0,10),likely,name:p.name.replace(' Night','').replace('This Afternoon','Today'),short:p.shortForecast,hi:p.temperature,lo:night?night.temperature:null,nightOnly,wind:p.windSpeed.replace(' mph','')+' mph '+(p.windDirection||''),gust,windy:gust>=z.gust,snowTxt:sn.join(' + '),snow:sn.reduce((t,x)=>t+snowMax(x),0)}}
+// Add the forecast grid's snowfall totals (millimetres per interval) to each calendar day.
+function applyGrid(days,g){try{const vals=g.properties.snowfallAmount.values, by={};
+    vals.forEach(v=>{const d=new Date(v.validTime.split('/')[0]).toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});by[d]=(by[d]||0)+(v.value||0)/25.4});
+    days.forEach(d=>{const inches=by[d.date]; if(inches==null)return; d.grid=inches;
+      if(inches>=0.5){d.snow=Math.max(d.snow,inches);d.snowTxt='about '+(inches>=10?Math.round(inches):Math.round(inches*2)/2)+' in'}})}catch(e){}}
+function bestBet(){let best=null; ZONES.filter(z=>z.ski).forEach(z=>{const f=FC[z.name]; if(!f)return; f.days.slice(0,4).forEach(d=>{const sc=d.snow>0?d.snow:d.likely?0.4:0; if(!sc)return; if(d.windy&&z.name.startsWith('Shasta'))return; if(!best||sc>best.snow)best={zone:z.name,label:d.name,text:d.snowTxt||'snow, no amount yet',snow:sc,gust:d.gust,windy:d.windy}})}); return best}
 function vSnow(v){
-  v.append(h('div','vh',h('div','eyebrow','Live from the National Weather Service'),h('h1',null,'Where to ski'),h('p',null,'Four days out for each of your zones. A blue bar marks new snow. A yellow bar marks wind past your limit for that zone.')));
-  const bb=bestBet(); if(bb)v.append(h('div',{class:'alerts',style:'margin-bottom:16px'},alertRow({lvl:'info',t:'Best bet: '+bb.zone+', '+bb.label,d:bb.text+' of new snow.'+(bb.gust?' Gusts to '+bb.gust+' mph.':'')})));
+  v.append(h('div','vh',h('div','eyebrow','Live from the National Weather Service'),h('h1',null,'Where to ski'),h('p',null,'Six days out for each of your zones. A blue bar marks new snow. A yellow bar marks wind past your limit for that zone.')));
+  const bb=bestBet(); if(bb)v.append(h('div',{class:'alerts',style:'margin-bottom:16px'},alertRow({lvl:'info',t:'Best bet: '+bb.zone+', '+bb.label,d:bb.text+(bb.snow>=0.5?' of new snow.':'.')+(bb.gust?' Gusts to '+bb.gust+' mph.':'')})));
   ZONES.forEach(z=>{const g=h('div','fc'), f=FC[z.name];
     if(!f)g.append(h('div','ln','Loading forecast.')); else if(f.failed||!f.days.length)g.append(h('div','ln','Forecast unavailable right now. Use the full forecast link.'));
-    else f.days.forEach(d=>{const cell=h('div',(d.snow>=1?'pow ':'')+(d.windy?'blow':''),h('div','dn',d.name),h('div','sf',d.short),h('div','ln',(d.nightOnly?'Low ':'High ')+d.hi+'°'+(d.lo!=null?' · low '+d.lo+'°':'')),
+    else f.days.forEach(d=>{const sno=d.snow>=1||d.likely; const cell=h('div',(sno?'pow ':'')+(d.windy?'blow':''),h('div','dn',d.name),h('div','sf',d.short),h('div','ln',(d.nightOnly?'Low ':'High ')+d.hi+'°'+(d.lo!=null?' · low '+d.lo+'°':'')),
         h('div','ln'+(d.windy?' windy':''),'Wind '+d.wind+(d.gust?' · gusts '+d.gust:'')));
-      if(d.snowTxt)cell.append(h('div','ln snowy','New snow '+d.snowTxt));
-      if(d.snow>=1)cell.append(h('span',{class:'flag',style:'background:var(--tour)'},'SNOW')); if(d.windy)cell.append(h('span',{class:'flag',style:'background:var(--warn)'},'WINDY')); g.append(cell)});
+      if(d.snowTxt)cell.append(h('div','ln snowy','New snow '+d.snowTxt)); else if(d.likely)cell.append(h('div','ln snowy','Snow, no amount yet'));
+      if(sno)cell.append(h('span',{class:'flag',style:'background:var(--tour)'},'SNOW')); if(d.windy)cell.append(h('span',{class:'flag',style:'background:var(--warn)'},'WINDY')); g.append(cell)});
     v.append(h('div','zone',h('div','zh',h('div','display',z.name),h('a',{href:'https://forecast.weather.gov/MapClick.php?lon='+z.lon+'&lat='+z.lat,target:'_blank',rel:'noopener'},'Full forecast')),h('p','use',z.use),g))});
   v.append(h('p','muted small','Weather only. Check the avalanche forecast before any backcountry day.'));
 }
