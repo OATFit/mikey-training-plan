@@ -35,6 +35,7 @@
  "phases": [
   {
    "name": "Base 1",
+   "vert": 8000,
    "start": "2026-12-18",
    "end": "2027-01-31",
    "focus": "Ski touring leads. Running climbs from 10 to 20 miles a week. Finish filming Summit Strength.",
@@ -42,6 +43,7 @@
   },
   {
    "name": "Base 2",
+   "vert": 9000,
    "start": "2027-02-01",
    "end": "2027-02-28",
    "focus": "First long runs, up to 10-13 miles. Heavy slow resistance block.",
@@ -49,6 +51,7 @@
   },
   {
    "name": "Build 1",
+   "vert": 10000,
    "start": "2027-03-01",
    "end": "2027-03-19",
    "focus": "Orizaba prep. The app drops this month, so training stays simple.",
@@ -63,6 +66,7 @@
   },
   {
    "name": "Build 2",
+   "vert": 12000,
    "start": "2027-03-29",
    "end": "2027-05-02",
    "focus": "One recovery week, then back-to-back long days and the first night run. Ridge Runner filming.",
@@ -70,6 +74,7 @@
   },
   {
    "name": "Peak",
+   "vert": 15000,
    "start": "2027-05-03",
    "end": "2027-05-25",
    "focus": "The block that matters most. Tune-up race, course recon, fueling practice on every long day.",
@@ -84,6 +89,7 @@
   },
   {
    "name": "Sharpen + taper",
+   "vert": 10000,
    "start": "2027-06-08",
    "end": "2027-07-08",
    "focus": "Recover from Ecuador, one last big weekend, then taper. Health checkpoint in week one.",
@@ -105,13 +111,16 @@
  ],
  "week_targets": {
   "2026-12-14": {
-   "run_mi": 10
+   "run_mi": 10,
+   "vert_ft": 6000
   },
   "2026-12-21": {
-   "run_mi": 12
+   "run_mi": 12,
+   "vert_ft": 8000
   },
   "2026-12-28": {
-   "run_mi": 14
+   "run_mi": 14,
+   "vert_ft": 9000
   }
  },
  "sessions": [
@@ -954,5 +963,11 @@
     ]
    }
   ]
- }
+ },
+ "weights": [
+  {
+   "d": "2026-12-18",
+   "lb": 170
+  }
+ ]
 }
