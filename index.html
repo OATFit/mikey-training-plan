@@ -68,7 +68,7 @@ h2{font-size:20px;margin-bottom:16px}
 .sech{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .sech h2{margin:0}
 .grid{display:grid;gap:12px}
-@media (max-width:560px){.grid{gap:14px}.card{padding:18px}.board{gap:12px}}
+@media (max-width:560px){.g4{grid-template-columns:1fr}.grid{gap:14px}.card{padding:18px}.board{gap:12px}}
 .g6{grid-template-columns:repeat(6,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr} .g21{grid-template-columns:1.3fr 1fr}
 @media (max-width:1060px){.g6{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g2,.g21,.g3{grid-template-columns:1fr}}
@@ -163,6 +163,14 @@ h2{font-size:20px;margin-bottom:16px}
 .meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .track{height:8px;background:rgba(255,255,255,.1)}.fill{height:100%;background:var(--grad);width:0;transition:width .9s ease}
 .big{font-family:var(--display);font-size:34px;line-height:1}
+.skibars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:120px;margin-top:18px;margin-bottom:6px}
+.skibars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:11px;color:var(--muted)}
+.skibars i{display:block;width:100%;background:var(--tour);min-height:2px}
+.skibars i.zero{background:rgba(255,255,255,.12)}
+.skibars b{color:var(--white);font-weight:600;font-size:12px}
+.skilist{margin-top:14px;display:grid;gap:6px}
+.skilist div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+.skilist span{color:var(--muted)}
 .big small{font-family:var(--text);font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
 
 .chart{position:relative}
@@ -555,7 +563,7 @@ function vToday(v){
   sn.append(h('button',{class:'btn',style:'margin-top:14px',onclick:()=>go('snow')},'All four zones'));
   const ld=h('div','card',h('h2',null,'Training load'),h('div','meta',h('span',null,h('span','big',String(D.load.fitness)),h('span','sub','Fitness')),h('span',null,h('span','big',String(D.load.fatigue)),h('span','sub','Fatigue'))),
     h('p',{class:'muted small',style:'margin-top:12px'},'Fitness is your six-week average load. Fatigue is the last week. Built from only '+D.load.days+' days so far, so treat it as a rough read.'));
-  v.append(h('div','grid g3 sec',wk,sn,ld));
+  v.append(h('div','grid g4 sec',wk,sn,ld,D.ski?skiCompact():null));
 }
 
 /* WEEK */
@@ -694,6 +702,16 @@ function vSnow(v){
 }
 
 /* SEASON */
+function skiInfo(){const S=(D.ski&&D.ski.days)||[];const mk=TODAY.slice(0,7);return {S,n:S.length,month:S.filter(x=>x.d.slice(0,7)===mk).length,ft:S.reduce((t,x)=>t+x.ft,0),last:S[S.length-1]}}
+function skiCompact(){const k=skiInfo();return h('div','card',h('h2',null,'Ski days'),h('div','meta',h('span',null,h('span','big',String(k.n)),h('span','sub','This season')),h('span',null,h('span','big',String(k.month)),h('span','sub','This month'))),
+  h('p',{class:'muted small',style:'margin-top:12px'},(k.last?'Last out '+fmt(pd(k.last.d),{month:'short',day:'numeric'})+', '+k.last.n+'. ':'')+(Math.round(k.ft/100)*100).toLocaleString()+' ft skied since Oct 1.'),
+  h('button',{class:'btn',style:'margin-top:14px',onclick:()=>go('season')},'Season tally'))}
+function skiFull(){const k=skiInfo();const ms=[];let c=pd(D.ski.start);for(let i=0;i<12;i++){ms.push(new Date(c.getFullYear(),c.getMonth()+i,1))}
+  const cnt=ms.map(m=>k.S.filter(x=>x.d.slice(0,7)===iso(m).slice(0,7)).length), mx=Math.max(4,...cnt);
+  const bars=h('div','skibars',ms.map((m,i)=>h('div',{title:fmt(m,{month:'long'})+': '+cnt[i]+' days'},cnt[i]?h('b',null,String(cnt[i])):null,h('i',{class:cnt[i]?'':'zero',style:'height:'+(cnt[i]/mx*70+2)+'px'}),fmt(m,{month:'narrow'}))));
+  const list=h('div','skilist',k.S.slice().reverse().map(x=>h('div',null,h('b',null,x.n),h('span',null,fmt(pd(x.d),{month:'short',day:'numeric'})+' · '+x.ft.toLocaleString()+' ft'))));
+  return h('div',{class:'card sec'},h('div','sech',h('div',null,h('div','eyebrow','Season '+D.ski.season+' · Oct 1 to Sep 30'),h('div',{class:'display',style:'font-size:28px;margin-top:10px'},k.n+' ski days')),h('span','num muted',k.ft.toLocaleString()+' ft skied')),
+    bars,h('details',{style:'margin-top:14px'},h('summary',{style:'cursor:pointer;font-weight:600'},'Every ski day'),list))}
 function vSeason(v){
   const a=pd(D.season_start), b=pd(D.season_end), span=(b-a)/DAY; if(phaseSel==null)phaseSel=D.phases.indexOf(phaseNow());
   v.append(h('div','vh',h('span','eyebrow','December to August'),h('h1',null,'The season'),h('p',null,'Skiing through winter, two expeditions, a hundred miles in July. Tap a block to see what it is for.')));
@@ -705,6 +723,7 @@ function vSeason(v){
   v.append(h('div',{class:'card sec'},h('div','eyebrow',p.race?'Race':p.trip?'Trip':'Training phase'),h('div',{class:'display',style:'font-size:28px;margin:10px 0'},p.name),
     h('div','meta',h('span',null,h('b',null,fmt(s0,{month:'short',day:'numeric'})+' to '+fmt(e0,{month:'short',day:'numeric'}))),h('span',null,Math.round(((e0-s0)/DAY+1)/7*10)/10+' weeks'),p.run?h('span',null,'Running: ',h('b',null,p.run+(p.run.includes('mi')?' a week':''))):null,p.vert?h('span',null,'Vert: ',h('b',null,p.vert.toLocaleString()+' ft a week')):null),
     h('p',{style:'margin-top:10px'},p.focus)));
+  if(D.ski)v.append(skiFull());
   const f=h('div','sec',h('h2',null,'Filming'));
   D.filming.forEach(x=>f.append(h('div',{class:'card',style:'margin-bottom:10px'},h('div','sech',h('div',{class:'display',style:'font-size:20px'},x.program),h('span','num',x.done+' of '+x.low+' to '+x.high+' filmed')),
     h('div','track',h('div',{class:'fill','data-w':String(x.done/x.high*100)})),h('p',{class:'muted small',style:'margin-top:10px'},x.note))));
