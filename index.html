@@ -82,7 +82,9 @@ h2{font-size:20px;margin-bottom:16px}
 :focus-visible{outline:2px solid var(--white);outline-offset:2px}
 
 .hero{position:relative;margin:-44px calc(50% - 50vw) 0;min-height:clamp(330px,48vh,500px);display:flex;align-items:flex-end;background:#111 center/cover no-repeat}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.82) 80%,#000 100%)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.05) 75%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.3) 35%,rgba(0,0,0,.85) 80%,#000 100%)}
+.hero .in,.bhero .in{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+@media (max-width:560px){.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.5) 45%,rgba(0,0,0,.88) 80%,#000 100%)}}
 .hero .in{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:70px 20px 110px}
 .hero .eyebrow{color:rgba(255,255,255,.85);display:block;margin-bottom:16px}
 .hero h1{font-size:clamp(36px,5.6vw,76px);line-height:.95;max-width:980px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
@@ -233,7 +235,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 @media (max-width:560px){.strip button{font-size:0;padding:0}}
 
 .bhero{position:relative;margin:-44px calc(50% - 50vw) 0;min-height:clamp(340px,52vh,520px);display:flex;align-items:flex-end;background:#111 center/cover no-repeat}
-.bhero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.35) 40%,rgba(0,0,0,.9) 85%,#000)}
+.bhero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 70%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.45) 40%,rgba(0,0,0,.9) 85%,#000)}
 .bhero .in{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 20px 36px}
 .bhero .eyebrow{color:rgba(255,255,255,.85);display:block;margin-bottom:14px}
 .bhero h1{font-size:clamp(40px,9vw,100px)}
@@ -301,7 +303,7 @@ function sv(tag,attrs,...kids){const e=document.createElementNS(NS,tag);for(cons
 const svt=(attrs,txt)=>{const t=sv('text',attrs);t.textContent=txt;return t};
 const KIND={run:'RUN',tour:'TOUR',lift:'LIFT',other:'OTHER'}, KNAME={run:'Run',tour:'Tour',lift:'Lift',other:'Other'};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const PHOTOS=['/img/hero1.jpg','/img/hero4.jpg','/img/ridge.jpg','/img/scree.jpg'];
+const PHOTOS=Array.from({length:12},(_,i)=>'/img/ski/'+String(i+1).padStart(2,'0')+'.jpg');
 
 let D, NOW=new Date(), TODAY=iso(NOW), done=store.get('oat-done'), moves=store.get('oat-moves'), FC={}, fcState='idle';
 const TABS=[['today','Today'],['week','This week'],['month','This month'],['health','Health'],['snow','Snow'],['season','Season'],['notes','Notes'],['brink','The Brink']];
@@ -754,7 +756,7 @@ function vNotes(v){
 function vBrink(v){
   const R=D.race, start=new Date(R.start);
   const clk=hh=>new Date(start.getTime()+hh*36e5).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'});
-  v.append(h('section',{class:'bhero',style:'background-image:url(/img/scree.jpg)'},h('div','in',h('span','eyebrow','July 9, 2027 · 4:20 PM · downtown Ashland'),h('h1',null,R.name),
+  v.append(h('section',{class:'bhero',style:'background-image:url(/img/ski/07.jpg)'},h('div','in',h('span','eyebrow','July 9, 2027 · 4:20 PM · downtown Ashland'),h('h1',null,R.name),
     h('div',{style:'display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;margin-top:12px'},h('div','count',String(D.daysLeft)),h('div',{style:'padding-bottom:10px'},h('b',null,'days to the start line'),h('div',{style:'color:rgba(255,255,255,.8)'},R.where))))));
   const t=h('div',{class:'grid g4',style:'margin-top:16px'});
   [['Distance',String(R.miles),'mi'],['Climbing',R.gain_ft.toLocaleString(),'ft'],['Time limit','38:40',''],['High points','3','above 7,000 ft']].forEach(([k,val,u])=>t.append(h('div','card',h('div','eyebrow',k),h('div',{class:'big',style:'margin-top:10px'},val,u?h('small',null,u):null))));
