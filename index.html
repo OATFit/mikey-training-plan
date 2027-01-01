@@ -343,7 +343,7 @@ const eff=x=>moves[sid(x)]||x.date;
 const actsOn=d=>D.activities.filter(a=>a.d===d);
 const sessOn=d=>D.sessions.filter(x=>eff(x)===d).sort((a,b)=>a.time.localeCompare(b.time));
 const isDone=x=>done[sid(x)]!=null?!!done[sid(x)]:actsOn(eff(x)).some(a=>a.k===x.kind);
-const VERT_SKIP=new Set(['Ride','WeightTraining','VirtualRide','EBikeRide']);
+const VERT_SKIP=new Set(['Ride','WeightTraining','VirtualRide','EBikeRide','AlpineSki','Snowboard']);
 function weekStats(mon){const a=iso(mon),b=iso(addD(mon,6));const A=D.activities.filter(x=>x.d>=a&&x.d<=b);const min={tour:0,lift:0,run:0,other:0};A.forEach(x=>min[x.k]+=x.min);
   return {run:+A.filter(x=>x.k==='run').reduce((t,x)=>t+x.mi,0).toFixed(1),tours:A.filter(x=>x.k==='tour').length,tourVert:A.filter(x=>x.k==='tour').reduce((t,x)=>t+x.ft,0),
     vert:A.filter(x=>!VERT_SKIP.has(x.sport)).reduce((t,x)=>t+x.ft,0),lifts:A.filter(x=>x.k==='lift').length,min}}
@@ -704,15 +704,16 @@ function vSnow(v){
 }
 
 /* SEASON */
-function skiInfo(){const S=(D.ski&&D.ski.days)||[];const mk=TODAY.slice(0,7);return {S,n:S.length,month:S.filter(x=>x.d.slice(0,7)===mk).length,ft:S.reduce((t,x)=>t+x.ft,0),last:S[S.length-1]}}
+const LIFT_SPORTS=new Set(['AlpineSki','Snowboard']);
+function skiInfo(){const S=(D.ski&&D.ski.days)||[];const mk=TODAY.slice(0,7);return {S,n:S.length,month:S.filter(x=>x.d.slice(0,7)===mk).length,ft:S.filter(x=>!LIFT_SPORTS.has(x.sport)).reduce((t,x)=>t+x.ft,0),last:S[S.length-1]}}
 function skiCompact(){const k=skiInfo();return h('div','card',h('h2',null,'Ski days'),h('div','meta',h('span',null,h('span','big',String(k.n)),h('span','sub','This season')),h('span',null,h('span','big',String(k.month)),h('span','sub','This month'))),
-  h('p',{class:'muted small',style:'margin-top:12px'},(k.last?'Last out '+fmt(pd(k.last.d),{month:'short',day:'numeric'})+', '+k.last.n+'. ':'')+(Math.round(k.ft/100)*100).toLocaleString()+' ft skied since Oct 1.'),
+  h('p',{class:'muted small',style:'margin-top:12px'},(k.last?'Last out '+fmt(pd(k.last.d),{month:'short',day:'numeric'})+', '+k.last.n+'. ':'')+(Math.round(k.ft/100)*100).toLocaleString()+' ft climbed since Oct 1.'),
   h('button',{class:'btn',style:'margin-top:14px',onclick:()=>go('season')},'Season tally'))}
 function skiFull(){const k=skiInfo();const ms=[];let c=pd(D.ski.start);for(let i=0;i<12;i++){ms.push(new Date(c.getFullYear(),c.getMonth()+i,1))}
   const cnt=ms.map(m=>k.S.filter(x=>x.d.slice(0,7)===iso(m).slice(0,7)).length), mx=Math.max(4,...cnt);
   const bars=h('div','skibars',ms.map((m,i)=>h('div',{title:fmt(m,{month:'long'})+': '+cnt[i]+' days'},cnt[i]?h('b',null,String(cnt[i])):null,h('i',{class:cnt[i]?'':'zero',style:'height:'+(cnt[i]/mx*70+2)+'px'}),fmt(m,{month:'narrow'}))));
-  const list=h('div','skilist',k.S.slice().reverse().map(x=>h('div',null,h('b',null,x.n),h('span',null,fmt(pd(x.d),{month:'short',day:'numeric'})+' · '+x.ft.toLocaleString()+' ft'))));
-  return h('div',{class:'card sec'},h('div','sech',h('div',null,h('div','eyebrow','Season '+D.ski.season+' · Oct 1 to Sep 30'),h('div',{class:'display',style:'font-size:28px;margin-top:10px'},k.n+' ski days')),h('span','num muted',k.ft.toLocaleString()+' ft skied')),
+  const list=h('div','skilist',k.S.slice().reverse().map(x=>h('div',null,h('b',null,x.n),h('span',null,fmt(pd(x.d),{month:'short',day:'numeric'})+' · '+(LIFT_SPORTS.has(x.sport)?'lift day':x.ft.toLocaleString()+' ft')))));
+  return h('div',{class:'card sec'},h('div','sech',h('div',null,h('div','eyebrow','Season '+D.ski.season+' · Oct 1 to Sep 30'),h('div',{class:'display',style:'font-size:28px;margin-top:10px'},k.n+' ski days')),h('span','num muted',k.ft.toLocaleString()+' ft climbed')),
     bars,h('details',{style:'margin-top:14px'},h('summary',{style:'cursor:pointer;font-weight:600'},'Every ski day'),list))}
 function vSeason(v){
   const a=pd(D.season_start), b=pd(D.season_end), span=(b-a)/DAY; if(phaseSel==null)phaseSel=D.phases.indexOf(phaseNow());
