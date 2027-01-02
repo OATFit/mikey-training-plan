@@ -717,8 +717,8 @@ function skiFull(){const k=skiInfo();const ms=[];let c=pd(D.ski.start);for(let i
     bars,h('details',{style:'margin-top:14px'},h('summary',{style:'cursor:pointer;font-weight:600'},'Every ski day'),list))}
 
 /* this year vs last year, cumulative */
-let yoyMetric='run', yoyPeriod='season';
-function yoyCard(){
+const yoyM={year:'run',season:'run'};
+function yoyCard(yoyPeriod){const yoyMetric=yoyM[yoyPeriod];
   const Y=D.yoy, y0=pd(Y.start), M={run:{k:'run',name:'Running',unit:'mi',f:v=>v.toFixed(1)},vert:{k:'vert',name:'Uphill vert',unit:'ft',f:v=>Math.round(v).toLocaleString()},ski:{k:'ski',name:'Ski days',unit:'days',f:v=>String(Math.round(v))}}[yoyMetric];
   const cur=yoyPeriod==='season'?(NOW.getMonth()>=9?new Date(NOW.getFullYear(),9,1):new Date(NOW.getFullYear()-1,9,1)):new Date(NOW.getFullYear(),0,1);
   const prev=new Date(cur.getFullYear()-1,cur.getMonth(),1), len=Math.round((new Date(cur.getFullYear()+1,cur.getMonth(),1)-cur)/DAY);
@@ -730,9 +730,9 @@ function yoyCard(){
   const yr=d=>yoyPeriod==='season'?String(d.getFullYear()).slice(2)+'-'+String(d.getFullYear()+1).slice(2):String(d.getFullYear());
   const host=h('div',{class:'chart',style:'margin-top:16px'});
   const card=h('div',{class:'card sec'},
-    h('div','sech',h('div',null,h('div','eyebrow','This year vs last'),h('div',{class:'display',style:'font-size:28px;margin-top:10px'},M.f(nowV)+' '+M.unit)),
+    h('div','sech',h('div',null,h('div','eyebrow',yoyPeriod==='season'?'Ski season vs last · since Oct 1':'This year vs last · since Jan 1'),h('div',{class:'display',style:'font-size:28px;margin-top:10px'},M.f(nowV)+' '+M.unit)),
       h('span','num muted',(diff>=0?'+':'−')+M.f(Math.abs(diff))+' '+M.unit+' vs '+fmt(pd(TODAY),{month:'short',day:'numeric'})+' last '+(yoyPeriod==='season'?'season':'year'))),
-    h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:14px'},seg([['run','Running'],['vert','Vert'],['ski','Ski days']],yoyMetric,k=>yoyMetric=k),seg([['season','Since Oct 1'],['year','Since Jan 1']],yoyPeriod,k=>yoyPeriod=k)),
+    h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:14px'},seg([['run','Running'],['vert','Vert'],['ski','Ski days']],yoyMetric,k=>yoyM[yoyPeriod]=k)),
     host,h('p',{class:'muted small',style:'margin-top:10px'},'Running, tours and hikes from Strava. Vert counts uphill only, so lift days and rides are left out. Last '+(yoyPeriod==='season'?'season':'year')+' is the dashed gray line.'));
   requestAnimationFrame(()=>{
     const W=Math.max(280,host.clientWidth||600), H=220, P={l:40,r:46,t:14,b:24}, iw=W-P.l-P.r, ih=H-P.t-P.b;
@@ -778,7 +778,7 @@ function vSeason(v){
     h('div','meta',h('span',null,h('b',null,fmt(s0,{month:'short',day:'numeric'})+' to '+fmt(e0,{month:'short',day:'numeric'}))),h('span',null,Math.round(((e0-s0)/DAY+1)/7*10)/10+' weeks'),p.run?h('span',null,'Running: ',h('b',null,p.run+(p.run.includes('mi')?' a week':''))):null,p.vert?h('span',null,'Vert: ',h('b',null,p.vert.toLocaleString()+' ft a week')):null),
     h('p',{style:'margin-top:10px'},p.focus)));
   if(D.ski)v.append(skiFull());
-  if(D.yoy)v.append(yoyCard());
+  if(D.yoy)v.append(yoyCard('year'),yoyCard('season'));
   const f=h('div','sec',h('h2',null,'Filming'));
   D.filming.forEach(x=>f.append(h('div',{class:'card',style:'margin-bottom:10px'},h('div','sech',h('div',{class:'display',style:'font-size:20px'},x.program),h('span','num',x.done+' of '+x.low+' to '+x.high+' filmed')),
     h('div','track',h('div',{class:'fill','data-w':String(x.done/x.high*100)})),h('p',{class:'muted small',style:'margin-top:10px'},x.note))));
